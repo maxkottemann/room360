@@ -105,8 +105,8 @@ function SummaryContent({ summary }: { summary: Summary }) {
   const items = Number(summary.finished_item_count ?? 0);
   const km = Number(summary.total_km ?? 0);
   const days = Number(summary.days_count ?? 0);
-  const co2Now = Number(summary.new_co2 ?? 0);
-  const co2Old = Number(summary.old_co2 ?? 0);
+  const co2Now = Number(summary.new_co2 ?? 0) / 1000;
+  const co2Old = Number(summary.old_co2 ?? 0) / 1000;
   const saved = Math.max(0, co2Old - co2Now);
   const pct = co2Old > 0 ? Math.round((saved / co2Old) * 100) : 0;
   const max = Math.max(co2Now, co2Old, 0.0001);

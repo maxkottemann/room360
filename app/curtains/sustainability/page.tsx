@@ -3,6 +3,7 @@
 import Card from "@/components/ui/cards/card";
 import { PageHeader } from "@/components/ui/headers/pageheader";
 import Select from "@/components/ui/inputs/select";
+import { useProfile } from "@/context/ProfileContext";
 import { useClients } from "@/hooks/clientHooks";
 import { useLocationsWithClient } from "@/hooks/locationHooks";
 import { supabase } from "@/lib/browserClient";
@@ -177,6 +178,8 @@ export default function SustainabilityPage() {
   const [clientId, setClientId] = useState<string>("");
   const [locationId, setLocationId] = useState<string>("");
 
+  const { profile } = useProfile();
+
   const range = period === "custom" ? custom : periodRange(period);
 
   const { data, isPending, isFetching, error } = useCurtainSustainabilityData({
@@ -241,17 +244,9 @@ export default function SustainabilityPage() {
             })}
           </div>
 
-          <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2 xl:ml-auto xl:max-w-lg">
-            <Select
-              options={(clients ?? []).map((c) => ({ value: c.id, label: c.name }))}
-              value={clientId}
-              onChange={(v) => {
-                setClientId(v);
-                setLocationId(""); // location belongs to the previous client
-              }}
-              placeholder="Alle klanten"
-              clearable
-            />
+          <div
+            className={`grid flex-1 ${profile.role !== "company_admin" ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"} grid-cols-1 gap-2 xl:ml-auto xl:max-w-lg`}
+          >
             <Select
               options={(locations ?? []).map((l: { id: string; name: string }) => ({
                 value: l.id,
@@ -263,6 +258,18 @@ export default function SustainabilityPage() {
               clearable
             />
           </div>
+          {profile.role === "company_admin" && (
+            <Select
+              options={(clients ?? []).map((c) => ({ value: c.id, label: c.name }))}
+              value={clientId}
+              onChange={(v) => {
+                setClientId(v);
+                setLocationId(""); // location belongs to the previous client
+              }}
+              placeholder="Alle klanten"
+              clearable
+            />
+          )}
 
           {hasFilters && (
             <button

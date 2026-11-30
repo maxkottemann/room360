@@ -1,6 +1,7 @@
 "use client";
 
 import ErrorState from "@/components/states/ErrorState";
+import LoadingState from "@/components/states/loadingState";
 import Card from "@/components/ui/cards/card";
 import InfoBlock from "@/components/ui/sections/infoBlock";
 import { useProfile } from "@/context/ProfileContext";
@@ -62,6 +63,7 @@ export default function CurtainLocationDetailPage() {
 
   const hasBeenMaintained = !!lastMaintenance;
 
+  if (isPending) return <LoadingState />;
   if (!location) return <ErrorState />;
 
   return (
@@ -121,7 +123,7 @@ export default function CurtainLocationDetailPage() {
                 <span className="text-xs text-gray-400">totaal vloeroppervlak</span>
               </div>
             )}
-            {curtainCount !== null && (
+            {(curtainCount ?? 0) > 50000 && (
               <button
                 type="button"
                 onClick={() => router.push(`/floorpassport?location_id=${id}`)}
