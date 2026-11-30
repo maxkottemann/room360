@@ -11,8 +11,8 @@ export default function ProjectCo2ImpactCard({ projectId }: { projectId: string 
   const { data: co2, isPending, error } = useProjectCo2Data(projectId);
 
   const distance = Number(co2?.total_distance ?? 0);
-  const now = Number(co2?.co2 ?? 0);
-  const old = Number(co2?.co2_old ?? 0);
+  const now = Number(co2?.co2 ?? 0) / 1000;
+  const old = Number(co2?.co2_old ?? 0) / 1000;
   const saved = Math.max(0, old - now);
   const pct = old > 0 ? calculateSavingsPCT(now, old) : 0;
 

@@ -5,7 +5,7 @@ import { SubPageHeader } from "@/components/ui/headers/pageheader";
 import { useProfile } from "@/context/ProfileContext";
 import { useToast } from "@/context/ToastContext";
 import { useProject, useProjectItemCount, useStoriesFromProject } from "@/hooks/projectHooks";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatNumber2Decimals } from "@/lib/format";
 import {
   Blinds,
   Building2,
@@ -100,7 +100,11 @@ export default function CurtainProjectDetailPage() {
       </div>
       <div className="mt-8 grid grid-cols-1 gap-3 xl:grid-cols-3 xl:gap-4">
         <StatCard label="Totaal aantal gordijnen" sub="In dit project" value={itemCount ?? 0} />
-        <StatCard label="Totaal m²" sub="totaal oppverlak" value={M2Total ?? 0} />
+        <StatCard
+          label="Totaal m²"
+          sub="totaal oppverlak"
+          value={`${formatNumber2Decimals(M2Total ?? 0)}m² `}
+        />
         <StatCard
           label="Unieke gordijntypes"
           sub="in dit project"

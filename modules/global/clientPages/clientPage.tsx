@@ -5,6 +5,7 @@ import RoomError from "@/components/states/ErrorState";
 import RoomLoader from "@/components/states/loadingState";
 import Button from "@/components/ui/buttons/button";
 import { PageHeader } from "@/components/ui/headers/pageheader";
+import { useProfile } from "@/context/ProfileContext";
 import { useClients } from "@/hooks/clientHooks";
 import { getModule } from "@/lib/module";
 import { ModuleKey } from "@/types/types";
@@ -13,6 +14,8 @@ import { useRouter } from "next/navigation";
 
 export default function ClientPage({ module }: { module: ModuleKey }) {
   const { data: clients, isPending, error } = useClients(module);
+
+  const { profile } = useProfile();
 
   const moduleData = getModule(module);
 
@@ -29,9 +32,11 @@ export default function ClientPage({ module }: { module: ModuleKey }) {
           title="Klanten"
           description={`Beheer al uw ${moduleData?.appName} klanten`}
         />
-        <Button icon={UserPlus} size="md" variant="secondary" href="clients/new">
-          Klant toevoegen
-        </Button>
+        {profile.role === "company_admin" && (
+          <Button icon={UserPlus} size="md" variant="secondary" href="clients/new">
+            Klant toevoegen
+          </Button>
+        )}
       </div>
       <ClientSelector
         clients={clients ?? []}

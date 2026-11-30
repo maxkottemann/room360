@@ -142,17 +142,15 @@ export default function VehicleCard({ rows }: { rows: ProjectVehicle[] }) {
                       <span className="text-xs text-slate-400">Geen medewerkers</span>
                     ) : (
                       day.employees.map((e, i) => (
-                        <>
-                          <span
-                            key={i}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-white py-0.5 pr-2 pl-0.5 text-xs font-medium text-slate-700"
-                          >
-                            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-primary/10 text-[9px] font-bold text-primary">
-                              {initials(e.name)}
-                            </span>
-                            {e.name}
+                        <span
+                          key={i}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-white py-0.5 pr-2 pl-0.5 text-xs font-medium text-slate-700"
+                        >
+                          <span className="flex h-5 w-5 items-center justify-center rounded-md bg-primary/10 text-[9px] font-bold text-primary">
+                            {initials(e.name)}
                           </span>
-                        </>
+                          {e.name}
+                        </span>
                       ))
                     )}
                   </div>

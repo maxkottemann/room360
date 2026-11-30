@@ -5,6 +5,7 @@ import ErrorState from "@/components/states/ErrorState";
 import LoadingState from "@/components/states/loadingState";
 import Button from "@/components/ui/buttons/button";
 import { PageHeader } from "@/components/ui/headers/pageheader";
+import { useProfile } from "@/context/ProfileContext";
 import { useDebouncedValue } from "@/hooks/helpers/debouncedValue";
 import { useProjectsByModule } from "@/hooks/projectHooks";
 import { ProjectFilters } from "@/services/projectServices/projectService";
@@ -20,6 +21,8 @@ export default function CurtainProjectOverViewPage() {
   const [page, setPage] = useState(0);
   const debouncedSearch = useDebouncedValue(search);
 
+  const { profile } = useProfile();
+
   const {
     data: projects,
     isPending,
@@ -33,9 +36,11 @@ export default function CurtainProjectOverViewPage() {
     <div className="flex flex-col gap-5">
       <div className="flex flex-row justify-between">
         <PageHeader title="Projecten" description="Bekijk al uw projecten" />
-        <Button icon={Plus} onClick={() => router.push("/curtains/projects/new")}>
-          Nieuw project
-        </Button>
+        {profile.role === "company_admin" && (
+          <Button icon={Plus} onClick={() => router.push("/curtains/projects/new")}>
+            Nieuw project
+          </Button>
+        )}
       </div>
       <ProjectListBasic
         page={page}
