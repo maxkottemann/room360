@@ -4,8 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Building2,
+  ClipboardCheck,
   ClipboardListIcon,
+  DollarSign,
   House,
+  LeafIcon,
   Settings,
   Users2,
   type LucideIcon,
@@ -31,6 +34,9 @@ const BASE = "/curtains";
 const NAV_LINKS: NavLink[] = [
   { href: `${BASE}/dashboard`, label: "Dashboard", icon: House },
   { href: `${BASE}/projects`, label: "Projecten", icon: ClipboardListIcon },
+  { href: `${BASE}/rapports`, label: "Rapportages", icon: ClipboardCheck },
+  { href: `${BASE}/billing`, label: "Facturatie", icon: DollarSign },
+  { href: `${BASE}/sustainability`, label: "Duurzaamheid", icon: LeafIcon },
   { href: `${BASE}/locations`, label: "Locaties", icon: Building2 },
   { href: `${BASE}/clients`, label: "Klanten", icon: Users2 },
   { href: `${BASE}/settings`, label: "Instellingen", icon: Settings },

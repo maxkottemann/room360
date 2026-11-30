@@ -892,33 +892,90 @@ export type Database = {
       }
       project_item_curtain_details: {
         Row: {
+          color: string | null
+          composition: string | null
           created_at: string
+          curtain_type_id: string | null
+          curtain_type_name: string | null
+          fire_class: string | null
           height: number | null
           location_id: string
           lower_width: number | null
+          manufacturer_id: string | null
+          manufacturer_name: string | null
+          material_id: string | null
+          material_name: string | null
+          max_wash_temp_c: number | null
           project_item_id: string
+          qr_code_id: string | null
+          rfid_code: string | null
           updated_at: string | null
           upper_width: number | null
         }
         Insert: {
+          color?: string | null
+          composition?: string | null
           created_at?: string
+          curtain_type_id?: string | null
+          curtain_type_name?: string | null
+          fire_class?: string | null
           height?: number | null
           location_id: string
           lower_width?: number | null
+          manufacturer_id?: string | null
+          manufacturer_name?: string | null
+          material_id?: string | null
+          material_name?: string | null
+          max_wash_temp_c?: number | null
           project_item_id: string
+          qr_code_id?: string | null
+          rfid_code?: string | null
           updated_at?: string | null
           upper_width?: number | null
         }
         Update: {
+          color?: string | null
+          composition?: string | null
           created_at?: string
+          curtain_type_id?: string | null
+          curtain_type_name?: string | null
+          fire_class?: string | null
           height?: number | null
           location_id?: string
           lower_width?: number | null
+          manufacturer_id?: string | null
+          manufacturer_name?: string | null
+          material_id?: string | null
+          material_name?: string | null
+          max_wash_temp_c?: number | null
           project_item_id?: string
+          qr_code_id?: string | null
+          rfid_code?: string | null
           updated_at?: string | null
           upper_width?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "project_item_curtain_details_curtain_type_id_fkey"
+            columns: ["curtain_type_id"]
+            isOneToOne: false
+            referencedRelation: "curtain_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_item_curtain_details_manufacturer_id_fkey"
+            columns: ["manufacturer_id"]
+            isOneToOne: false
+            referencedRelation: "manufacturers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_item_curtain_details_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "curtain_materials"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "project_item_curtain_details_project_item_fkey"
             columns: ["project_item_id", "location_id"]
@@ -935,6 +992,8 @@ export type Database = {
           cleaning_method_id: string
           company_id: string
           created_at: string
+          department_id: string | null
+          department_name: string | null
           id: string
           item_category: Database["public"]["Enums"]["item_category"]
           item_id: string
@@ -951,6 +1010,7 @@ export type Database = {
           skip_reason: string | null
           status: Database["public"]["Enums"]["project_item_status"]
           status_after: Database["public"]["Enums"]["item_status"] | null
+          story_id: string | null
           story_name: string | null
         }
         Insert: {
@@ -959,6 +1019,8 @@ export type Database = {
           cleaning_method_id: string
           company_id: string
           created_at?: string
+          department_id?: string | null
+          department_name?: string | null
           id?: string
           item_category: Database["public"]["Enums"]["item_category"]
           item_id: string
@@ -975,6 +1037,7 @@ export type Database = {
           skip_reason?: string | null
           status?: Database["public"]["Enums"]["project_item_status"]
           status_after?: Database["public"]["Enums"]["item_status"] | null
+          story_id?: string | null
           story_name?: string | null
         }
         Update: {
@@ -983,6 +1046,8 @@ export type Database = {
           cleaning_method_id?: string
           company_id?: string
           created_at?: string
+          department_id?: string | null
+          department_name?: string | null
           id?: string
           item_category?: Database["public"]["Enums"]["item_category"]
           item_id?: string
@@ -999,6 +1064,7 @@ export type Database = {
           skip_reason?: string | null
           status?: Database["public"]["Enums"]["project_item_status"]
           status_after?: Database["public"]["Enums"]["item_status"] | null
+          story_id?: string | null
           story_name?: string | null
         }
         Relationships: [
@@ -1014,6 +1080,13 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_items_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
             referencedColumns: ["id"]
           },
           {
@@ -1042,6 +1115,13 @@ export type Database = {
             columns: ["room_id"]
             isOneToOne: false
             referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_items_story_id_fkey"
+            columns: ["story_id"]
+            isOneToOne: false
+            referencedRelation: "stories"
             referencedColumns: ["id"]
           },
         ]
@@ -1230,7 +1310,9 @@ export type Database = {
           location_address: string | null
           location_id: string
           location_name: string | null
+          memo: string | null
           name: string
+          note: string | null
           planned_by: string
           project_code: string | null
           project_module: Database["public"]["Enums"]["module_key"]
@@ -1254,7 +1336,9 @@ export type Database = {
           location_address?: string | null
           location_id: string
           location_name?: string | null
+          memo?: string | null
           name: string
+          note?: string | null
           planned_by: string
           project_code?: string | null
           project_module: Database["public"]["Enums"]["module_key"]
@@ -1278,7 +1362,9 @@ export type Database = {
           location_address?: string | null
           location_id?: string
           location_name?: string | null
+          memo?: string | null
           name?: string
+          note?: string | null
           planned_by?: string
           project_code?: string | null
           project_module?: Database["public"]["Enums"]["module_key"]
@@ -1700,6 +1786,50 @@ export type Database = {
         Args: { p_story_id: string }
         Returns: number
       }
+      get_curtain_sustainability: {
+        Args: {
+          p_client_id?: string
+          p_end: string
+          p_location_id?: string
+          p_start: string
+        }
+        Returns: {
+          chemical_new: number
+          chemical_old: number
+          co2_new_kg: number
+          co2_old_kg: number
+          electricity_new: number
+          electricity_old: number
+          packaging_new: number
+          packaging_old: number
+          project_count: number
+          total_km: number
+          total_m2: number
+          waste_water_new: number
+          waste_water_old: number
+          water_new: number
+          water_old: number
+        }[]
+      }
+      get_curtain_type_grouped_count_label: {
+        Args: { p_project_id: string }
+        Returns: {
+          count: number
+          label: string
+        }[]
+      }
+      get_finished_curtain_project_summary_data: {
+        Args: { p_project_id: string }
+        Returns: {
+          days_count: number
+          finished_item_count: number
+          new_co2: number
+          old_co2: number
+          skipped_item_count: number
+          total_km: number
+          total_m2: number
+        }[]
+      }
       get_location_curtain_m2: {
         Args: { p_location_id: string }
         Returns: number
@@ -1725,6 +1855,71 @@ export type Database = {
           co2_old: number
           co2_saved: number
           total_distance: number
+        }[]
+      }
+      get_rooms_from_project_by_story_id: {
+        Args: { p_project_id: string; p_story_id: string }
+        Returns: {
+          item_count: number
+          room_id: string
+          room_name: string
+        }[]
+      }
+      get_rooms_with_completed_project_items_by_story_id: {
+        Args: { p_project_id: string; p_story_id: string }
+        Returns: {
+          item_count: number
+          room_id: string
+          room_name: string
+        }[]
+      }
+      get_total_curtain_m2_planned_from_project: {
+        Args: { p_project_id: string }
+        Returns: number
+      }
+      get_total_project_item_count: {
+        Args: { p_project_id: string }
+        Returns: number
+      }
+      get_unique_curtain_type_planned_project: {
+        Args: { p_project_id: string }
+        Returns: number
+      }
+      get_unique_stories_from_project: {
+        Args: { p_project_id: string }
+        Returns: {
+          room_count: number
+          story_id: string
+          story_name: string
+        }[]
+      }
+      get_unique_stories_with_completed_project_items: {
+        Args: { p_project_id: string }
+        Returns: {
+          room_count: number
+          story_id: string
+          story_name: string
+        }[]
+      }
+      group_finished_project_curtains_to_cleaning_method: {
+        Args: { p_project_id: string }
+        Returns: {
+          count: number
+          label: string
+        }[]
+      }
+      group_finished_project_curtains_to_curtain_type: {
+        Args: { p_project_id: string }
+        Returns: {
+          count: number
+          label: string
+        }[]
+      }
+      group_finished_project_curtains_to_days: {
+        Args: { p_project_id: string }
+        Returns: {
+          count: number
+          label: string
         }[]
       }
       has_role: {

@@ -21,7 +21,6 @@ export default function CurtainStoryList({ locationId }: { locationId: string })
   const { data: stories } = useLocationStories(locationId);
   const { data: item_count } = useCurtainCountByLocationId(locationId);
 
-  console.log(item_count);
   const { addMany, removeMany, items: selectedItems } = useItemSelection();
 
   async function toggleLocation() {
@@ -183,7 +182,7 @@ function StoryListItem({ story }: { story: LocationStory }) {
             </span>
             <span className="block text-xs text-muted tabular-nums">
               {story.room_count} {story.room_count === 1 ? "ruimte" : "ruimtes"}
-              {total > 0 && <> · {total} objecten</>}
+              {total > 0 && <> · {total} gordijnen</>}
             </span>
           </span>
 
