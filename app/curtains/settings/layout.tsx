@@ -37,7 +37,6 @@ const menuItems: { label: string; items: MenuItem[] }[] = [
         isAdmin: false,
         isCompany: false,
       },
-      { label: "Team", href: `${BASE}/team`, icon: Users, isAdmin: false, isCompany: true },
     ],
   },
   {
@@ -51,19 +50,6 @@ const menuItems: { label: string; items: MenuItem[] }[] = [
         isCompany: true,
       },
       { label: "Vloot", href: `${BASE}/fleet`, icon: Truck, isAdmin: false, isCompany: true },
-    ],
-  },
-  {
-    label: "Types & methodes",
-    items: [
-      {
-        label: "Methodes",
-        href: `${BASE}/cleaning_methods`,
-        icon: Sparkle,
-        isAdmin: false,
-        isCompany: true,
-      },
-      { label: "Types", href: `${BASE}/types`, icon: Box, isAdmin: false, isCompany: true },
     ],
   },
 ];

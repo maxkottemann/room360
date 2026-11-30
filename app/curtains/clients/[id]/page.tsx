@@ -41,7 +41,7 @@ export default function CurtainClientDetailPage() {
 
         <div className="flex flex-row gap-2">
           {canEditCompany && (
-            <Button href={`/${module}/clients/${client.id}/edit`} variant="secondary" icon={Edit}>
+            <Button href={`/curtains/clients/${client.id}/edit`} variant="secondary" icon={Edit}>
               Bewerken
             </Button>
           )}

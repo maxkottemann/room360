@@ -1,5 +1,5 @@
 import { Database } from "@/types/database.types";
-import { ProjectFormValues } from "@/zodSchemas/projectSchema";
+import { ModuleKey } from "@/types/types";
 import { SupabaseClient } from "@supabase/supabase-js";
 
 export type ProjectFilters = {
@@ -16,6 +16,7 @@ const PAGE_SIZE = 25;
 export async function getProjectsForList(
   supabase: SupabaseClient<Database>,
   filters: ProjectFilters,
+  module: ModuleKey,
 ) {
   const page = filters.page ?? 0;
 
@@ -28,6 +29,7 @@ export async function getProjectsForList(
       },
     )
     .is("deleted_at", null)
+    .eq("project_module", module)
     .order("start_date", { ascending: false })
     .range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
 
@@ -53,13 +55,13 @@ export async function getProject(supabase: SupabaseClient<Database>, projectId: 
   const { data, error } = await supabase
     .from("projects")
     .select(
-      "name,profiles!projects_planned_by_fkey(id,name),name,description,start_date,end_date,status,type,location_name,location_address,client_name,internal_id,external_id,project_code,project_items!inner(count)",
+      "name,profiles!projects_planned_by_fkey(id,name),locations(checkin_procedure),name,note,memo,description,location_id,start_date,end_date,signed_at,status,type,location_name,location_address,client_name,internal_id,external_id,project_code,project_items!inner(count)",
     )
     .eq("id", projectId)
     .single();
 
   if (error) throw error;
-  return { ...data, item_count: data.project_items.length };
+  return { ...data, item_count: data.project_items[0].count };
 }
 
 export async function getProjectVehicles(supabase: SupabaseClient<Database>, projectId: string) {
@@ -83,6 +85,36 @@ export async function getProjectCo2Data(supabase: SupabaseClient<Database>, proj
     .rpc("get_project_co2", { p_project_id: projectId })
     .single();
 
+  if (error) throw error;
+  return data;
+}
+
+export async function getProjectItemCount(supabase: SupabaseClient<Database>, projectId: string) {
+  const { data, error } = await supabase.rpc("get_total_project_item_count", {
+    p_project_id: projectId,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function getStoriesFromProject(supabase: SupabaseClient<Database>, projectId: string) {
+  const { data, error } = await supabase.rpc("get_unique_stories_from_project", {
+    p_project_id: projectId,
+  });
+
+  if (error) throw error;
+  return data;
+}
+
+export async function getProjectRoomsByStoryId(
+  supabase: SupabaseClient<Database>,
+  projectId: string,
+  storyId: string,
+) {
+  const { data, error } = await supabase.rpc("get_rooms_from_project_by_story_id", {
+    p_project_id: projectId,
+    p_story_id: storyId,
+  });
   if (error) throw error;
   return data;
 }
