@@ -1,26 +1,27 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import {
-  Building2,
+  Blinds,
   CalendarCheck,
   CircleAlert,
   Eye,
   EyeOff,
-  FileCheck2,
+  Leaf,
   LogIn,
   Mail,
+  ShieldCheck,
 } from "lucide-react";
 import { supabase } from "@/lib/browserClient";
 import Button from "@/components/ui/buttons/button";
 import Input from "@/components/ui/inputs/inputField";
 
 const HIGHLIGHTS = [
-  { icon: Building2, text: "Alle locaties, verdiepingen en ruimtes op één plek" },
-  { icon: CalendarCheck, text: "Jaarplanning en uitvoering per ruimte" },
-  { icon: FileCheck2, text: "Werkbonnen en rapportages direct beschikbaar" },
+  { icon: Blinds, text: "Elk gordijn in beeld, per locatie, verdieping en ruimte" },
+  { icon: CalendarCheck, text: "Onderhoud gepland volgens de afdelingsfrequentie" },
+  { icon: ShieldCheck, text: "Rapportages met wastemperatuur en brandklasse" },
+  { icon: Leaf, text: "Direct inzicht in uw duurzaamheidsbesparing" },
 ];
 
 export default function LoginPage() {
@@ -57,28 +58,34 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-dvh bg-background">
+    <div className="flex min-h-dvh bg-slate-50">
       {/* left: photo panel (desktop only) */}
-      <aside className="relative hidden w-[46%] max-w-3xl overflow-hidden bg-nav lg:block">
+      <aside className="relative hidden w-[46%] max-w-3xl overflow-hidden bg-slate-900 lg:block">
         <img src="/bg.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        {/* flat navy tint so the text stays readable on any photo */}
-        <div aria-hidden="true" className="absolute inset-0 bg-nav/70" />
+        {/* neutral fade from the bottom only: the photo keeps its own colours,
+            the text area gets just enough contrast */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent"
+        />
 
         <div className="relative flex h-full flex-col justify-end p-12 text-white">
           <div className="max-w-md">
-            <h1 className="text-3xl leading-tight font-bold tracking-tight">
-              Grip op elke ruimte.
+            <h1 className="text-[28px] leading-tight font-semibold tracking-tight text-white/95">
+              Schone gordijnen, aantoonbaar.
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-white/80">
-              Plan, registreer en rapporteer facilitaire diensten per ruimte, voor elke locatie.
+            <p className="mt-2 text-[15px] leading-relaxed text-white/65">
+              Plan, registreer en rapporteer het onderhoud van al uw gordijnen, voor elke locatie.
             </p>
 
-            <ul className="mt-8 space-y-3">
+            <ul className="mt-8 space-y-2.5 border-t border-white/10 pt-6">
               {HIGHLIGHTS.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-3 text-sm text-white/90">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/15">
-                    <Icon strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                <li key={text} className="flex items-center gap-3 text-sm text-white/75">
+                  <Icon
+                    strokeWidth={1.5}
+                    className="h-4 w-4 shrink-0 text-white/50"
+                    aria-hidden="true"
+                  />
                   {text}
                 </li>
               ))}
@@ -89,18 +96,19 @@ export default function LoginPage() {
 
       {/* right: the form */}
       <main className="flex flex-1 flex-col items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-sm">
           <div className="mb-8 flex justify-center">
-            <img src="/fulllogo.png" alt="Room360" className="h-24 w-auto object-contain" />
+            {/* replace with the CurtainControl logo file */}
+            <img src="/fulllogo.png" alt="CurtainControl" className="h-16 w-auto object-contain" />
           </div>
 
-          <div className="rounded-lg border border-line bg-white p-8 shadow-card">
-            <h2 className="text-2xl font-bold tracking-tight text-ink">Inloggen</h2>
-            <p className="mt-1 text-sm text-muted">Log in met je account om verder te gaan.</p>
+          <div className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm sm:p-8">
+            <h2 className="text-xl font-bold tracking-tight text-slate-800">Inloggen</h2>
+            <p className="mt-1 text-sm text-muted">Log in op CurtainControl om verder te gaan.</p>
 
-            <form onSubmit={handleLogin} noValidate className="mt-7 space-y-5">
+            <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="email" className="text-sm font-medium text-ink">
+                <label htmlFor="email" className="px-0.5 text-sm font-semibold text-slate-700">
                   E-mailadres
                 </label>
                 <Input
@@ -118,17 +126,9 @@ export default function LoginPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <label htmlFor="password" className="text-sm font-medium text-ink">
-                    Wachtwoord
-                  </label>
-                  <Link
-                    href="/forgot-password"
-                    className="text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    Wachtwoord vergeten?
-                  </Link>
-                </div>
+                <label htmlFor="password" className="px-0.5 text-sm font-semibold text-slate-700">
+                  Wachtwoord
+                </label>
 
                 <div className="relative">
                   <Input
@@ -146,7 +146,7 @@ export default function LoginPage() {
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Wachtwoord verbergen" : "Wachtwoord tonen"}
                     aria-pressed={showPassword}
-                    className="absolute top-1/2 right-1.5 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+                    className="absolute top-1/2 right-1.5 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
                   >
                     {showPassword ? (
                       <EyeOff strokeWidth={1.75} className="h-4 w-4" />
@@ -160,7 +160,7 @@ export default function LoginPage() {
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-md border border-danger/20 bg-danger-soft px-3 py-2.5 text-sm text-danger-ink"
+                  className="flex items-start gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-600"
                 >
                   <CircleAlert
                     strokeWidth={2}
@@ -176,8 +176,9 @@ export default function LoginPage() {
                 size="lg"
                 icon={LogIn}
                 loading={loading}
+                loadingText="Inloggen…"
                 disabled={!email.trim() || !password}
-                className="w-full"
+                className="mt-2 w-full"
               >
                 Inloggen
               </Button>
@@ -186,6 +187,9 @@ export default function LoginPage() {
 
           <p className="mt-6 text-center text-xs text-muted">
             Problemen met inloggen? Neem contact op met de beheerder van je organisatie.
+          </p>
+          <p className="mt-2 text-center text-[10px] font-bold tracking-widest text-slate-300 uppercase">
+            Powered by Room360
           </p>
         </div>
       </main>
