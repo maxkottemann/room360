@@ -114,8 +114,8 @@ export default function CurtainProjectDetailPage() {
       <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-4">
         <div className="flex flex-col gap-5 xl:col-span-3">
           <Card
-            title="Ruimtes & vloeren"
-            subtitle="Bekijk alle geplande vloeren in dit project"
+            title="Ruimtes & gordijnen"
+            subtitle="Bekijk alle geplande gordijnen in dit project"
             icon={Building2}
           >
             <ProjectCurtainStoryList projectId={id} stories={stories} />

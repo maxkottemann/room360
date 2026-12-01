@@ -31,6 +31,8 @@ import {
   User,
 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
+import ProjectCurtainStoryList from "../../projects/[id]/_components/projectCurtainStoryList";
+import LocationCurtainStoryList from "./_components/locationCurtainStoryList";
 
 export default function CurtainLocationDetailPage() {
   const params = useParams();
@@ -63,8 +65,8 @@ export default function CurtainLocationDetailPage() {
 
   const hasBeenMaintained = !!lastMaintenance;
 
-  if (isPending) return <LoadingState />;
-  if (!location) return <ErrorState />;
+  if (isPending || storiesPending) return <LoadingState />;
+  if (!location || !stories || error || curtainCountError) return <ErrorState />;
 
   return (
     <div>
@@ -127,7 +129,7 @@ export default function CurtainLocationDetailPage() {
               <button
                 type="button"
                 onClick={() => router.push(`/floorpassport?location_id=${id}`)}
-                aria-label={`Bekijk ${curtainCount} vloeren in het vloerpaspoort`}
+                aria-label={`Bekijk ${curtainCount} gordijnen in het vloerpaspoort`}
                 className="group inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm transition-all duration-150 hover:border-primary/40 hover:bg-primary/5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none active:scale-[0.98]"
               >
                 <Blinds className="h-4 w-4 shrink-0 text-primary" />
@@ -153,7 +155,7 @@ export default function CurtainLocationDetailPage() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-2">
+      <div className="mt-5 mb-5 grid gap-5 xl:grid-cols-2">
         <Card title="Locatiegegevens" subtitle="Adres en klant" icon={MapPinIcon}>
           <div className="border border-zinc-100" />
 
@@ -176,7 +178,7 @@ export default function CurtainLocationDetailPage() {
 
         <Card
           title="Locatieinrichting"
-          subtitle="Overzicht van verdiepingen, ruimtes en vloeren"
+          subtitle="Overzicht van verdiepingen, ruimtes en gordijnen"
           icon={Building2}
         >
           <div className="border border-zinc-100" />
@@ -189,6 +191,17 @@ export default function CurtainLocationDetailPage() {
           </div>
         </Card>
       </div>
+
+      <Card title="Locatieopbouw" icon={Layers}>
+        <LocationCurtainStoryList
+          stories={stories.map((s) => ({
+            story_id: s.id,
+            story_name: s.name,
+            room_count: s.room_count,
+          }))}
+        />
+      </Card>
+
       {profile?.role === "company_admin" && (
         <div className="mt-5">
           <Card title="Gerelateerd" subtitle="Navigeer naar gerelateerde pagina's" icon={Link}>
