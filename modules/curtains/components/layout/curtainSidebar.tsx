@@ -41,7 +41,7 @@ const BASE = "/curtains";
 const NAV_LINKS: NavLink[] = [
   { href: `${BASE}/dashboard`, label: "Dashboard", icon: House },
   { href: `${BASE}/projects`, label: "Planning", icon: CalendarDays },
-  { href: `${BASE}/locations`, label: "Godijnenpaspoort", icon: Blinds },
+  { href: `${BASE}/locations`, label: "Gordijnenpaspoort", icon: Blinds },
   { href: `${BASE}/rapports`, label: "Werkbonnen", icon: ClipboardList },
   { href: `${BASE}/quality`, label: "Kwaliteit & KPI's", icon: ChartColumn, notInDemo: true },
   { href: `${BASE}/notifications`, label: "Meldingen", icon: Bell, notInDemo: true },
