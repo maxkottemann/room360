@@ -1,4 +1,3 @@
-import { supabase } from "@/lib/browserClient";
 import { Database } from "@/types/database.types";
 import { CurtainFormValues } from "@/zodSchemas/itemSchema";
 import { SupabaseClient } from "@supabase/supabase-js";
@@ -9,7 +8,9 @@ export async function getCurtainItemsFromRoomId(
 ) {
   const { data, error } = await supabase
     .from("items")
-    .select("*,curtain_details(*,curtain_types(id,name)),rooms(id,name,stories(id,name))")
+    .select(
+      "*,curtain_details(*,curtain_types(id,name),curtain_materials(id,name,fire_class)),rooms(id,name,stories(id,name))",
+    )
     .eq("room_id", roomId);
 
   if (error) throw error;

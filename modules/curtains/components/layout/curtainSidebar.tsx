@@ -3,14 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Building2,
-  ClipboardCheck,
-  ClipboardListIcon,
-  DollarSign,
+  Bell,
+  Blinds,
+  CalendarDays,
+  ChartColumn,
+  CirclePlus,
+  ClipboardList,
+  Droplet,
+  FileChartColumn,
+  FileText,
   House,
-  LeafIcon,
+  Layers,
+  Leaf,
   Settings,
-  Users2,
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -26,6 +31,8 @@ type NavLink = {
   label: string;
   icon: LucideIcon;
   roles?: Role[];
+  /** shown, but not clickable yet */
+  notInDemo?: boolean;
 };
 
 // All curtain routes live under /curtains
@@ -33,10 +40,21 @@ const BASE = "/curtains";
 
 const NAV_LINKS: NavLink[] = [
   { href: `${BASE}/dashboard`, label: "Dashboard", icon: House },
-  { href: `${BASE}/projects`, label: "Projecten", icon: ClipboardListIcon },
-  { href: `${BASE}/rapports`, label: "Rapportages", icon: ClipboardCheck },
-  { href: `${BASE}/sustainability`, label: "Duurzaamheid", icon: LeafIcon },
-  { href: `${BASE}/locations`, label: "Locaties", icon: Building2 },
+  { href: `${BASE}/projects`, label: "Planning", icon: CalendarDays },
+  { href: `${BASE}/locations`, label: "Godijnenpaspoort", icon: Blinds },
+  { href: `${BASE}/rapports`, label: "Werkbonnen", icon: ClipboardList },
+  { href: `${BASE}/quality`, label: "Kwaliteit & KPI's", icon: ChartColumn, notInDemo: true },
+  { href: `${BASE}/notifications`, label: "Meldingen", icon: Bell, notInDemo: true },
+  { href: `${BASE}/complaints/new`, label: "Klacht indienen", icon: CirclePlus, notInDemo: true },
+  { href: `${BASE}/sustainability`, label: "Duurzaamheid", icon: Leaf },
+  { href: `${BASE}/wash-units`, label: "Wasunits & milieu", icon: Droplet, notInDemo: true },
+  { href: `${BASE}/workorders`, label: "Rapportages", icon: FileChartColumn, notInDemo: true },
+  { href: `${BASE}/documents`, label: "Documenten", icon: FileText, notInDemo: true },
+  { href: `${BASE}/implementation`, label: "Implementatie", icon: Layers, notInDemo: true },
+];
+
+// pinned to the bottom, like in the design
+const BOTTOM_LINKS: NavLink[] = [
   { href: `${BASE}/settings`, label: "Instellingen", icon: Settings },
 ];
 
@@ -96,7 +114,62 @@ export default function SidebarCurtain({ className, open, onClose, counts = {} }
     };
   }, [profile, company]);
 
-  const visibleLinks = NAV_LINKS.filter((l) => !l.roles || l.roles.includes(profile.role));
+  const canSee = (l: NavLink) => !l.roles || l.roles.includes(profile.role);
+  const visibleLinks = NAV_LINKS.filter(canSee);
+  const visibleBottom = BOTTOM_LINKS.filter(canSee);
+
+  function renderLink({ href, label, icon: Icon, notInDemo }: NavLink) {
+    const base =
+      "mb-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 font-medium transition-all duration-150";
+
+    if (notInDemo) {
+      return (
+        <div
+          key={href}
+          aria-disabled="true"
+          title="Niet beschikbaar in de demo"
+          className={`${base} cursor-not-allowed text-gray-400 select-none`}
+        >
+          <Icon strokeWidth={1.75} className="h-5 w-5 shrink-0 opacity-70" aria-hidden="true" />
+          <span className="min-w-0 flex-1 truncate">{label}</span>
+          <span className="shrink-0 rounded-md bg-gray-200/80 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-gray-400 uppercase">
+            Niet in demo
+          </span>
+        </div>
+      );
+    }
+
+    const active = pathname.startsWith(href);
+    const count = counts[href] ?? 0;
+
+    return (
+      <Link
+        key={href}
+        href={href}
+        onClick={onClose}
+        aria-current={active ? "page" : undefined}
+        className={`${base} ${
+          active
+            ? "bg-gradient-to-r from-primary/80 to-primary text-white shadow-md"
+            : "text-gray-700 hover:bg-primary/20 hover:text-primary"
+        }`}
+      >
+        <Icon strokeWidth={1.75} className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span className="min-w-0 flex-1 truncate">{label}</span>
+
+        {count > 0 && (
+          <span
+            aria-label={`${count} ${count === 1 ? "melding" : "meldingen"}`}
+            className={`ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] leading-none font-semibold tabular-nums ${
+              active ? "bg-white/20 text-white" : "bg-primary/10 text-primary"
+            }`}
+          >
+            {count > 99 ? "99+" : count}
+          </span>
+        )}
+      </Link>
+    );
+  }
 
   return (
     <>
@@ -123,39 +196,14 @@ export default function SidebarCurtain({ className, open, onClose, counts = {} }
         <div className="mx-4 mb-3 border-t border-gray-200" />
 
         <div className="flex-1 overflow-y-auto overscroll-contain pb-2">
-          {visibleLinks.map(({ href, label, icon: Icon }) => {
-            const active = pathname.startsWith(href);
-            const count = counts[href] ?? 0;
-
-            return (
-              <Link
-                key={href}
-                href={href}
-                onClick={onClose}
-                aria-current={active ? "page" : undefined}
-                className={`mb-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 font-medium transition-all duration-150 ${
-                  active
-                    ? "bg-gradient-to-r from-primary/80 to-primary text-white shadow-md"
-                    : "text-gray-700 hover:bg-primary/20 hover:text-primary"
-                }`}
-              >
-                <Icon strokeWidth={1.75} className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate">{label}</span>
-
-                {count > 0 && (
-                  <span
-                    aria-label={`${count} ${count === 1 ? "melding" : "meldingen"}`}
-                    className={`ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] leading-none font-semibold tabular-nums ${
-                      active ? "bg-white/20 text-white" : "bg-primary/10 text-primary"
-                    }`}
-                  >
-                    {count > 99 ? "99+" : count}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
+          {visibleLinks.map(renderLink)}
         </div>
+
+        {visibleBottom.length > 0 && (
+          <div className="shrink-0 border-t border-gray-200 pt-2">
+            {visibleBottom.map(renderLink)}
+          </div>
+        )}
 
         <footer
           className="mx-4 shrink-0 border-t border-gray-200 pt-3 text-center"

@@ -15,7 +15,7 @@ import {
 } from "@/modules/curtains/services/curtainLocationService";
 import CurtainRoomList from "./CurtainRoomlist";
 
-export default function CurtainStoryList({ locationId }: { locationId: string }) {
+export default function ProjectCurtainStoryList({ locationId }: { locationId: string }) {
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState(false);
   const { data: stories } = useLocationStories(locationId);

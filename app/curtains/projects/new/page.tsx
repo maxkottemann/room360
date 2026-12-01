@@ -23,6 +23,7 @@ import CurtainStoryList from "./_components/curtainStoryList";
 import SelectProjectVehicleForm from "@/modules/global/fields/selectProjectVehicleForm";
 import NewProjectSummarySideBar from "./_components/NewProjectSummarySidebar";
 import { useCreateProject } from "@/hooks/projectHooks";
+import ProjectCurtainStoryList from "./_components/curtainStoryList";
 
 export default function NewCurtainProjectPage() {
   const router = useRouter();
@@ -86,7 +87,7 @@ export default function NewCurtainProjectPage() {
                         onChange={field.onChange}
                         defaultMethodId="846edf44-40b3-4d30-9e90-80c05e565bbd"
                       >
-                        <CurtainStoryList locationId={locationId} />
+                        <ProjectCurtainStoryList locationId={locationId} />
                       </SelectionProvider>
                     </div>
                   )}
