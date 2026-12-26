@@ -43,7 +43,7 @@ export async function getLocationSelectableCurtains(
 ) {
   const { data, error } = await supabase
     .from("items")
-    .select("id,quantity,room_id,rooms!inner(story_id)")
+    .select("id,quantity,room_id,rooms!inner(story_id),curtain_details(cleaning_method_id)")
     .eq("location_id", locationId)
     .eq("category", "curtain");
 
@@ -53,6 +53,7 @@ export async function getLocationSelectableCurtains(
     quantity: d.quantity,
     room_id: d.room_id,
     story_id: d.rooms.story_id,
+    cleaning_method_id:d.curtain_details?.cleaning_method_id
   }));
 }
 
@@ -71,7 +72,7 @@ export async function getStorySelectableCurtains(
 ) {
   const { data, error } = await supabase
     .from("items")
-    .select("id,quantity,room_id,rooms!inner(story_id)")
+    .select("id,quantity,room_id,rooms!inner(story_id),curtain_details(cleaning_method_id)")
     .eq("rooms.story_id", storyId)
     .eq("category", "curtain");
 
@@ -81,13 +82,14 @@ export async function getStorySelectableCurtains(
     quantity: d.quantity,
     room_id: d.room_id,
     story_id: d.rooms.story_id,
+    cleaning_method_id:d.curtain_details?.cleaning_method_id
   }));
 }
 
 export async function getRoomSelectableItems(supabase: SupabaseClient<Database>, roomId: string) {
   const { data, error } = await supabase
     .from("items")
-    .select("id,quantity,room_id,rooms!inner(story_id)")
+    .select("id,quantity,room_id,rooms!inner(story_id),curtain_details(cleaning_method_id)")
     .eq("room_id", roomId)
     .eq("category", "curtain");
 
@@ -98,5 +100,6 @@ export async function getRoomSelectableItems(supabase: SupabaseClient<Database>,
     quantity: d.quantity,
     room_id: d.room_id,
     story_id: d.rooms.story_id,
+    cleaning_method_id:d.curtain_details?.cleaning_method_id
   }));
 }

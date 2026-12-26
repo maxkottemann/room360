@@ -14,7 +14,6 @@ const STATUS = {
 
 export default function CurtainItemList({ roomId }: { roomId: string }) {
   const { isSelected, toggle } = useItemSelection();
-  const [page, setPage] = useState(0);
   const { data, isPending, error } = useCurtainItemsByRoomId(roomId);
   const items = data ?? [];
 
@@ -62,6 +61,7 @@ export default function CurtainItemList({ roomId }: { roomId: string }) {
                     quantity: item.quantity,
                     room_id: item.rooms?.id ?? "",
                     story_id: item.rooms?.stories.id ?? "",
+                    cleaning_method_id: item.curtain_details?.cleaning_method_id ?? "",
                   })
                 }
                 checked={selected}

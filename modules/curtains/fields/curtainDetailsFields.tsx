@@ -8,6 +8,8 @@ import Input from "@/components/ui/inputs/inputField";
 import Select from "@/components/ui/inputs/select";
 import DateInput from "@/components/ui/inputs/dateInput";
 import { useCurtainMaterialOptions, useCurtainTypeOptions } from "../hooks/curtainItemhooks";
+import { DotsLoader } from "@/components/states/dotsLoader";
+import { useCleaningMethodOptionsByModule } from "@/hooks/cleaningMethodHooks";
 
 export default function CurtainDetailsFields() {
   const {
@@ -23,7 +25,24 @@ export default function CurtainDetailsFields() {
     error: materialsError,
   } = useCurtainMaterialOptions();
 
-  if (error || materialsError || !curtainMaterialOptions || !curtainTypeOptions)
+  const {
+    data: cleaningMethods,
+    isLoading: cleaningMethodsLoading,
+    error: cleaningMethodsErrors,
+  } = useCleaningMethodOptionsByModule("curtains");
+
+  if (isFetchingMaterials || isFetching || cleaningMethodsLoading) {
+    return <DotsLoader />;
+  }
+
+  if (
+    error ||
+    materialsError ||
+    !curtainMaterialOptions ||
+    !curtainTypeOptions ||
+    !cleaningMethods ||
+    cleaningMethodsErrors
+  )
     return <ErrorState />;
 
   return (
@@ -80,6 +99,50 @@ export default function CurtainDetailsFields() {
         title="Overige gegevens"
         description="Vul de overige gegevens van dit gordijn in"
       >
+        <FormField
+          id="curtaintype"
+          label="Gordijntype"
+          error={errors.details?.curtain_type_id?.message}
+        >
+          <Controller
+            name="details.curtain_type_id"
+            control={control}
+            render={({ field }) => (
+              <Select
+                id="client_id"
+                options={curtainTypeOptions.map((ct) => ({ label: ct.name, value: ct.id }))}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                disabled={isFetching}
+                invalid={!!error}
+              />
+            )}
+          />
+        </FormField>
+
+        <FormField
+          id="cleaningmethodtype"
+          label="Reinigmethode"
+          error={errors.details?.cleaning_method_id?.message}
+        >
+          <Controller
+            name="details.cleaning_method_id"
+            control={control}
+            render={({ field }) => (
+              <Select
+                id="client_id"
+                options={cleaningMethods.map((ct) => ({ label: ct.name, value: ct.id }))}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                disabled={isFetching}
+                invalid={!!error}
+              />
+            )}
+          />
+        </FormField>
+
         <div className="grid grid-cols-2 gap-5">
           <FormField
             id="date"
@@ -111,27 +174,6 @@ export default function CurtainDetailsFields() {
             />
           </FormField>
 
-          <FormField
-            id="curtaintype"
-            label="Gordijntype"
-            error={errors.details?.curtain_type_id?.message}
-          >
-            <Controller
-              name="details.curtain_type_id"
-              control={control}
-              render={({ field }) => (
-                <Select
-                  id="client_id"
-                  options={curtainTypeOptions.map((ct) => ({ label: ct.name, value: ct.id }))}
-                  value={field.value}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  disabled={isFetching}
-                  invalid={!!error}
-                />
-              )}
-            />
-          </FormField>
           <FormField
             id="curtainmaterials"
             label="Gordijnmateriaal"

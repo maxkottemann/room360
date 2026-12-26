@@ -40,6 +40,7 @@ export default function ProjectCurtainStoryList({ locationId }: { locationId: st
             quantity: i.quantity,
             room_id: i.room_id ?? "",
             story_id: i.story_id,
+            cleaning_method_id: i.cleaning_method_id ?? "",
           })),
         );
       }
@@ -128,7 +129,14 @@ function StoryListItem({ story }: { story: LocationStory }) {
         staleTime: 60_000,
       });
       if (allSelected) removeMany(items.map((i) => i.item_id));
-      else addMany(items.map((i) => ({ ...i, room_id: i.room_id ?? "" })));
+      else
+        addMany(
+          items.map((i) => ({
+            ...i,
+            room_id: i.room_id ?? "",
+            cleaning_method_id: i.cleaning_method_id ?? "",
+          })),
+        );
     } finally {
       setBusy(false);
     }

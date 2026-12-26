@@ -70,7 +70,14 @@ function RoomRow({ room, storyId, isOpen, onToggleOpen }: RoomRowProps) {
       staleTime: 60_000,
     });
     if (allSelected) removeMany(items.map((i) => i.item_id));
-    else addMany(items.map((i) => ({ ...i, room_id: i.room_id ?? "" })));
+    else
+      addMany(
+        items.map((i) => ({
+          ...i,
+          room_id: i.room_id ?? "",
+          cleaning_method_id: i.cleaning_method_id ?? "",
+        })),
+      );
   }
 
   return (

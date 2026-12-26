@@ -46,23 +46,14 @@ export function DonutChart({
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
         {total === 0 ? (
-          <circle
-            cx={cx}
-            cy={cy}
-            r={r}
-            fill="none"
-            stroke="#f1f5f9"
-            strokeWidth={strokeWidth}
-          />
+          <circle cx={cx} cy={cy} r={r} fill="none" stroke="#f1f5f9" strokeWidth={strokeWidth} />
         ) : (
           paths
         )}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <p className="text-xl font-bold text-slate-800 leading-none">
-          {centerLabel}
-        </p>
-        <p className="text-xs text-slate-400 mt-1 font-medium">{centerSub}</p>
+        <p className="text-xl leading-none font-bold text-slate-800">{centerLabel}</p>
+        <p className="mt-1 text-xs font-medium text-slate-400">{centerSub}</p>
       </div>
     </div>
   );

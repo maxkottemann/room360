@@ -6,9 +6,7 @@ import FormSection from "@/components/ui/inputs/formSection";
 import { SelectionProvider } from "@/context/SelectItemContext";
 import { useToast } from "@/context/ToastContext";
 import { getErrorMessage } from "@/lib/dbErrors";
-import { getModule } from "@/lib/module";
 import ProjectBaseFields from "@/modules/global/fields/projectBaseFields";
-import { ModuleKey } from "@/types/types";
 import {
   EMPTY_PROJECT,
   type ProjectFormInput,
@@ -19,7 +17,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Blinds, Box, Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Controller, FormProvider, useForm, useFormContext, useWatch } from "react-hook-form";
-import CurtainStoryList from "./_components/curtainStoryList";
 import SelectProjectVehicleForm from "@/modules/global/fields/selectProjectVehicleForm";
 import NewProjectSummarySideBar from "./_components/NewProjectSummarySidebar";
 import { useCreateProject } from "@/hooks/projectHooks";
@@ -45,6 +42,7 @@ export default function NewCurtainProjectPage() {
       { values },
       {
         onSuccess: (projectId) => {
+          form.reset(EMPTY_PROJECT);
           showToast("Project aangemaakt", "success");
           router.push(`/curtains/projects/${projectId}`);
         },
@@ -113,7 +111,7 @@ export default function NewCurtainProjectPage() {
 
           {/* sidebar */}
           <div className="hidden lg:block">
-            <NewProjectSummarySideBar />
+            <NewProjectSummarySideBar loading={createProject.isPending} />
           </div>
         </div>
       </FormProvider>

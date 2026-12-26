@@ -6,6 +6,7 @@ export type NewItem = {
   quantity: number;
   room_id: string;
   story_id: string;
+  cleaning_method_id: string;
 };
 
 interface Selection {
@@ -26,7 +27,6 @@ const SelectionContext = createContext<Selection | null>(null);
 export function SelectionProvider({
   value,
   onChange,
-  defaultMethodId = "846edf44-40b3-4d30-9e90-80c05e565bbd",
   children,
 }: {
   value: PlannedItem[];
@@ -39,7 +39,7 @@ export function SelectionProvider({
     const toPlanned = (i: NewItem): PlannedItem => ({
       item_id: i.item_id,
       planned_quantity: i.quantity,
-      cleaning_method_id: defaultMethodId,
+      cleaning_method_id: i.cleaning_method_id,
       room_id: i.room_id,
       story_id: i.story_id,
     });
@@ -70,7 +70,7 @@ export function SelectionProvider({
       update: (id, patch) =>
         onChange(value.map((v) => (v.item_id === id ? { ...v, ...patch } : v))),
     };
-  }, [value, onChange, defaultMethodId]);
+  }, [value, onChange]);
 
   return <SelectionContext value={selection}>{children}</SelectionContext>;
 }

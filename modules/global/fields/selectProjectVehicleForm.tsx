@@ -20,6 +20,14 @@ export default function SelectProjectVehicleForm() {
   const endDate = values.end_date;
 
   useEffect(() => {
+    return () => {
+      // runs when the user navigates away (route hidden)
+      setSelectedDate("");
+      setDays([]);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!startDate || !endDate) return;
     const days = eachDayOfInterval({ start: startDate, end: endDate }).map((d) =>
       format(d, "yyyy-MM-dd"),

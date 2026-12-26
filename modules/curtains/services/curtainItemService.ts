@@ -51,6 +51,7 @@ export function toCreateCurtainArgs(roomId: string, values: CurtainFormValues) {
     p_name: values.item.name,
     p_height: values.details.height,
     p_lower_width: values.details.lower_width,
+    p_cleaning_method_id:values.details.cleaning_method_id,
     p_quantity: values.item.quantity,
     p_manufacturer_id: values.item.manufacturer_id ?? undefined,
     p_qr_code_id: values.item.qr_code_id ?? undefined,

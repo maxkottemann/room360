@@ -35,6 +35,7 @@ export type Database = {
           water_usage: number | null
           water_usage_old: number | null
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           chemical_usage?: number | null
@@ -107,6 +108,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string | null
           btw_num?: string | null
@@ -180,6 +182,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string | null
           btw_num?: string | null
@@ -229,6 +232,7 @@ export type Database = {
           created_at: string | null
           module: Database["public"]["Enums"]["module_key"]
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           company_id: string
@@ -265,6 +269,7 @@ export type Database = {
           location_id: string
           module: Database["public"]["Enums"]["module_key"]
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -307,6 +312,7 @@ export type Database = {
           created_at: string
           module: Database["public"]["Enums"]["module_key"]
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -335,6 +341,7 @@ export type Database = {
           maintenance_frequency: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department_id: string
@@ -362,6 +369,7 @@ export type Database = {
       curtain_details: {
         Row: {
           category: Database["public"]["Enums"]["item_category"]
+          cleaning_method_id: string
           color: string | null
           created_at: string | null
           curtain_type_id: string
@@ -374,8 +382,10 @@ export type Database = {
           updated_at: string | null
           upper_width: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["item_category"]
+          cleaning_method_id: string
           color?: string | null
           created_at?: string | null
           curtain_type_id: string
@@ -390,6 +400,7 @@ export type Database = {
         }
         Update: {
           category?: Database["public"]["Enums"]["item_category"]
+          cleaning_method_id?: string
           color?: string | null
           created_at?: string | null
           curtain_type_id?: string
@@ -403,6 +414,13 @@ export type Database = {
           upper_width?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "curtain_details_cleaning_method_id_fkey"
+            columns: ["cleaning_method_id"]
+            isOneToOne: false
+            referencedRelation: "cleaning_methods"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "curtain_details_curtain_type_id_fkey"
             columns: ["curtain_type_id"]
@@ -447,6 +465,7 @@ export type Database = {
           notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           company_id: string
@@ -500,6 +519,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           company_id: string
@@ -537,6 +557,7 @@ export type Database = {
           name: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           deleted_at?: string | null
@@ -574,6 +595,7 @@ export type Database = {
           profile_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           company_id: string
@@ -630,6 +652,7 @@ export type Database = {
           status: Database["public"]["Enums"]["item_status"]
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["item_category"]
           created_at?: string | null
@@ -714,6 +737,7 @@ export type Database = {
           street: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           checkin_procedure?: boolean | null
           city: string
@@ -768,6 +792,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           archived_at?: string | null
@@ -806,6 +831,7 @@ export type Database = {
           location_id: string
           profile_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           location_id: string
@@ -847,6 +873,7 @@ export type Database = {
           role: Database["public"]["Enums"]["role_type"]
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_id: string
           client_id?: string | null
@@ -912,6 +939,7 @@ export type Database = {
           updated_at: string | null
           upper_width: number | null
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           composition?: string | null
@@ -1013,6 +1041,7 @@ export type Database = {
           story_id: string | null
           story_name: string | null
         }
+        ComputedFields: never
         Insert: {
           area_m2?: number | null
           building_name?: string | null
@@ -1135,6 +1164,7 @@ export type Database = {
           signature_storage_path: string
           type: Database["public"]["Enums"]["signature_type"]
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -1185,6 +1215,7 @@ export type Database = {
           project_id: string
           project_vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -1254,6 +1285,7 @@ export type Database = {
           vehicle_name: string
           work_date: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -1322,6 +1354,7 @@ export type Database = {
           type: Database["public"]["Enums"]["project_type"] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           client_name?: string | null
           company_id: string
@@ -1420,6 +1453,7 @@ export type Database = {
           story_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -1481,6 +1515,7 @@ export type Database = {
           name: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           deleted_at?: string | null
@@ -1514,6 +1549,7 @@ export type Database = {
           employee_id: string
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -1567,6 +1603,7 @@ export type Database = {
           street: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           city?: string | null
@@ -1681,24 +1718,44 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      create_curtain_item: {
-        Args: {
-          p_color?: string
-          p_curtain_type_id?: string
-          p_height: number
-          p_lower_width: number
-          p_manufacturer_id?: string
-          p_material_id?: string
-          p_name: string
-          p_purchase_date?: string
-          p_qr_code_id?: string
-          p_quantity?: number
-          p_rfid_code?: string
-          p_room_id: string
-          p_upper_width?: number
-        }
-        Returns: string
-      }
+      create_curtain_item:
+        | {
+            Args: {
+              p_cleaning_method_id: string
+              p_color?: string
+              p_curtain_type_id?: string
+              p_height: number
+              p_lower_width: number
+              p_manufacturer_id?: string
+              p_material_id?: string
+              p_name: string
+              p_purchase_date?: string
+              p_qr_code_id?: string
+              p_quantity?: number
+              p_rfid_code?: string
+              p_room_id: string
+              p_upper_width?: number
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              p_color?: string
+              p_curtain_type_id?: string
+              p_height: number
+              p_lower_width: number
+              p_manufacturer_id?: string
+              p_material_id?: string
+              p_name: string
+              p_purchase_date?: string
+              p_qr_code_id?: string
+              p_quantity?: number
+              p_rfid_code?: string
+              p_room_id: string
+              p_upper_width?: number
+            }
+            Returns: string
+          }
       create_curtain_project: {
         Args: {
           p_description?: string
@@ -1774,14 +1831,32 @@ export type Database = {
         Args: { p_cleaning_method_id: string }
         Returns: string
       }
-      get_accessible_location_ids: { Args: never; Returns: string[] }
-      get_client_curtain_material_ids: { Args: never; Returns: string[] }
-      get_client_curtain_type_ids: { Args: never; Returns: string[] }
-      get_client_id: { Args: never; Returns: string }
-      get_client_manufacturer_ids: { Args: never; Returns: string[] }
-      get_company_id: { Args: never; Returns: string }
-      get_company_location_ids: { Args: never; Returns: string[] }
-      get_company_location_profile_ids: { Args: never; Returns: string[] }
+      get_accessible_location_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      get_client_curtain_material_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      get_client_curtain_type_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      get_client_id: { Args: Record<PropertyKey, never>; Returns: string }
+      get_client_manufacturer_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      get_company_id: { Args: Record<PropertyKey, never>; Returns: string }
+      get_company_location_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      get_company_location_profile_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       get_curtain_count_by_story: {
         Args: { p_story_id: string }
         Returns: number
@@ -1846,8 +1921,11 @@ export type Database = {
         Args: { p_location_id: string }
         Returns: string
       }
-      get_profile_id: { Args: never; Returns: string }
-      get_profile_location_ids: { Args: never; Returns: string[] }
+      get_profile_id: { Args: Record<PropertyKey, never>; Returns: string }
+      get_profile_location_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       get_project_co2: {
         Args: { p_project_id: string }
         Returns: {
@@ -1926,9 +2004,9 @@ export type Database = {
         Args: { check_role: Database["public"]["Enums"]["role_type"] }
         Returns: boolean
       }
-      is_client_user: { Args: never; Returns: boolean }
-      is_company_admin: { Args: never; Returns: boolean }
-      is_company_user: { Args: never; Returns: boolean }
+      is_client_user: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_company_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_company_user: { Args: Record<PropertyKey, never>; Returns: boolean }
       module_categories: {
         Args: { p_module: Database["public"]["Enums"]["module_key"] }
         Returns: Database["public"]["Enums"]["item_category"][]

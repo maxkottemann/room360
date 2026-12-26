@@ -18,6 +18,7 @@ export const curtainDetailSchema = z.object({
   purchase_date: optionalDate,
   curtain_type_id: requiredUuid,
   material_id: optionalUuid,
+  cleaning_method_id:requiredUuid
 });
 
 export const CurtainFormSchema = z.object({
@@ -46,6 +47,7 @@ export const EMPTY_CURTAIN: CurtainFormInput = {
     material_id: "",
     height: 0,
     upper_width: "",
+    cleaning_method_id:"",
     lower_width: 0,
   },
 };
